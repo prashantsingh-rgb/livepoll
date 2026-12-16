@@ -1,0 +1,13 @@
+{
+  "name": "livepoll-server",
+  "version": "1.0.0",
+  "description": "LivePoll backend: Express + SQLite",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}

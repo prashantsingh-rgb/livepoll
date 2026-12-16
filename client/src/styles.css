@@ -1,0 +1,94 @@
+/* styles.css — plain, readable CSS. No UI library, just a few rules. */
+
+:root {
+  --bar: #4f8cff;        /* the fill color of the bars */
+  --bar-track: #eceef3;  /* the grey background behind each bar */
+  --ink: #1b1f27;        /* main text color */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f6f7fb;
+  color: var(--ink);
+}
+
+.app {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #4f8cff;
+  letter-spacing: 0.5px;
+}
+
+.question {
+  margin: 6px 0 24px;
+  font-size: 1.7rem;
+}
+
+.poll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Each option is a full-width clickable button laid out in a row. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e2e5ec;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.option:hover { border-color: var(--bar); }
+
+.option-label {
+  flex: 0 0 110px; /* fixed label column so bars line up */
+  font-weight: 600;
+}
+
+/* The grey track stretches to fill the remaining space. */
+.bar-track {
+  flex: 1;
+  height: 22px;
+  background: var(--bar-track);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* The colored fill grows from the left; the width is set inline from React. */
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+  border-radius: 6px;
+  transition: width 0.3s ease; /* smooth animation when the count changes */
+}
+
+.option-count {
+  flex: 0 0 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums; /* keeps numbers from shifting */
+  font-weight: 700;
+}
+
+.hint {
+  margin-top: 22px;
+  color: #7a8192;
+  font-size: 0.9rem;
+}
